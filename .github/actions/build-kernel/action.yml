@@ -1856,6 +1856,11 @@ runs:
           OPTIONS+=("CONFIG_IP6_NF_NAT")
         fi
         
+        if [ "$OP_DS" = "true" ]; then
+          OPTIONS+=("CONFIG_POSIX_MQUEUE")
+          OPTIONS+=("CONFIG_DEVTMPFS")
+        fi
+
         CONFIG_STRING="${OPTIONS[*]}"
         echo "CONFIG_FAKE_DISABLE=${CONFIG_STRING}" >> $GITHUB_ENV
     
